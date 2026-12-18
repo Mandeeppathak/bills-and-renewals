@@ -24,7 +24,13 @@ Free, local-only family reminders for renewals, document expiries and bills. No 
 Use the signed v0.11 pilot APK over v0.10 (do not uninstall). It keeps the same package identifier and signing certificate and increments the version code. A re-signed build will not replace the existing installation. The private signing key is not part of this source archive.
 
 ## Build and checks
-- Android SDK Platform 35 and Build Tools 35.0.0; JDK 17 or later; Bash, unzip and zip. Run `./build-apk.sh` or use Gradle 8.x with the Android plugin in build.gradle. Set `ANDROID_HOME`, or set `KEEP_BUILD_TOOLS` and `KEEP_ANDROID_JAR` explicitly. Set `KEEPSURE_DEBUG_KEYSTORE` to the original signing key only for in-place pilot updates; a newly generated debug key is for fresh test installs.
-- `tests/run.sh`: pure Java checks for deadlines, reminder times, test alert policy, profile scopes and scan parsing.
-- `tests/ocr-fixtures.sh`: uses desktop Tesseract, the bundled language data and Poppler to test JPEG/PNG/PDF content and date crops. This does not certify Android camera, JNI or alarms.
+- The Android source tree and test scripts are inside `Bills-and-Renewals-Android-Project-v0.11.zip`; the repository root does not contain the `app/` or `tests/` directories. Extract the archive to a separate temporary directory before building or testing:
+  ```bash
+  source_dir="$(mktemp -d)"
+  unzip -q Bills-and-Renewals-Android-Project-v0.11.zip -d "$source_dir"
+  cd "$source_dir"
+  ```
+- Android SDK Platform 35 and Build Tools 35.0.0; JDK 17 or later; Bash, unzip and zip. From the extracted source directory, run `./build-apk.sh` or use Gradle 8.x with the Android plugin in build.gradle. Set `ANDROID_HOME`, or set `KEEP_BUILD_TOOLS` and `KEEP_ANDROID_JAR` explicitly. Set `KEEPSURE_DEBUG_KEYSTORE` to the original signing key only for in-place pilot updates; a newly generated debug key is for fresh test installs.
+- From the extracted source directory, run `tests/run.sh` for pure Java checks covering deadlines, reminder times, test alert policy, profile scopes and scan parsing.
+- From the extracted source directory, run `tests/ocr-fixtures.sh`; it uses desktop Tesseract, the bundled language data and Poppler to test JPEG/PNG/PDF content and date crops. This does not certify Android camera, JNI or alarms.
 - Device acceptance: install over v0.10 without uninstalling and inspect existing records; in airplane mode import the fictional utility PDF from Downloads (only 7 July 2027 is the payment due date), try the image formats and photograph the sample; for the motor sample compare the two dates to their policy labels; confirm before saving. Try a renewal and a bill under separate profiles. Settings → Device notifications → send the instant test, then schedule a test and leave the app without force-stopping. Repeat while rebooting once and unlocking before checking. If the scanner says it couldn't start or the notification doesn't arrive, report that exact message and Android version, without sharing any real bill or policy.
